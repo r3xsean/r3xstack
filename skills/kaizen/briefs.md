@@ -41,12 +41,14 @@ Slugs are kebab-case and specific enough to be unique across the whole pass. Fin
 
 ```
 You turn one theme's findings from a kaizen pass over <repo name> into item files. Read the code in <tree>, a checkout of <revision>.
-Theme: <name>. Its findings: <each finding's slug and the report it's in, by path>.
-The record: <abs path to items/>. Recorded decisions: <paths>. Item format: <abs path to briefs.md>, section "Item file".
+Theme: <name>. Its findings: <each finding's slug and the report it's in, by path; for a lead, the run's line; for a re-check, the item file>.
+The record: <abs path to items/>. Recorded decisions: <paths>. Scope fences: <the paths the run log says the pass left out>. The tracker's issues: <run>/issues.md. Item format: <abs path to briefs.md>, section "Item file".
 
 For each finding, read its write-up and open the code it cites. Findings that describe the same problem become one item, citing each write-up. Before writing a new item, search the record's items for the same problem: a match that's open gets this pass's write-up added; a match that was dropped stays dropped, unless its "Reopen when" has happened or the code it cites changed since its revision (git diff --stat <its revision> <revision> -- <files>).
 A reviewer's "## On record" note about an item in this theme updates that item: one that's gone gets Verdict drop and Status dropped, with "gone at <revision>" in its Record.
-Drop a finding, with its reason, when its evidence doesn't hold in the code; when a recorded decision settles it, unless the code has drifted from that decision, in which case the drift is the finding; or when it is about taste and states no concrete cost. Correct a citation that's off rather than dropping the finding.
+An item file given for a re-check is updated in place: still there at <revision>, with its citations and Reach line corrected and Verdict open and Status found, or Verdict drop and Status dropped, with "gone at <revision>" in its Record.
+Drop a finding, with its reason, when its evidence doesn't hold in the code; when its change would land inside a scope fence; when a recorded decision settles it, unless the code has drifted from that decision, in which case the drift is the finding; or when it is about taste and states no concrete cost. Correct a citation that's off rather than dropping the finding.
+Give each open item its Reach line: who reaches it and what has to be true first, from the code; any report of it in the tracker's issues, by number; and a correction of any frequency or size claim in the write-ups that the code doesn't support. Label each part measured, observed or estimated. No reports means unknown, not rare.
 Write each item, a dropped one included, to <abs path to items/><slug>.md in the item format, adding a suffix to a slug that's already taken: Verdict open (or drop, with its reason and what would reopen it), Status found (or dropped), Theme "<name>".
 Change nothing else, and start no subagents. Finish with one line per item: "<slug>: <open|dropped>; <gist>".
 ```
@@ -83,7 +85,8 @@ Theme: <name>. Its items: <item file abs paths>.
 <For a repo the user doesn't own: upstream's rules for contributions, by path.>
 Run the back-and-forth skill as its runner, with <other model family and effort> as the other model, on this question:
 "For each item: do it, batch it (only with other items of this theme), drop it, or wait (only on a named event something will notice)? Why?"
-Give it the item files as context. Weigh who hits it, how often and the harm, from the probe and honestly labelled (estimated is not measured), against the whole cost: code, tests, review, upkeep and risk, and, in a repo the user doesn't own, the maintainer's time and upstream's rules. You may read the code in <tree>, a checkout of <revision>, to estimate cost; change nothing there.
+Give it the item files as context. Weigh who hits it, how often and the harm, from its Reach line and any probe, honestly labelled (estimated is not measured), against the whole cost: code, tests, review, upkeep and risk, and, in a repo the user doesn't own, the maintainer's time and upstream's rules. You may read the code in <tree>, a checkout of <revision>; change nothing there.
+When an item's verdict turns on a number labelled estimated that a small script could measure, measure it before you settle, and label it measured. To run the repo's own commands, make your own scratch checkout (git -C <tree> worktree add --detach <temp path> <revision>) and remove it when done; keep your scripts in <run>/scratch/<item slug>.
 Save your record to <run>/debates/<theme slug>.md. The only other files you may change are these items' files: write under "## Debate" in each, set its Verdict line to match, and set its Status to judged.
 Verdict: do | batch with <slugs> | drop | wait on <event>
 Why: <3 lines at most>
@@ -103,7 +106,7 @@ The first line is the request the run starts from. Leave out "auto approve" for 
 
 ```
 see it through, auto approve. Destination: <an open PR | merged into <default branch> | a PR from <fork> to <upstream>>. Base: <default branch> at its current head.
-Request: <the item's goal line>. The finding, its probe and its debate are in <item file abs path><, and for a batch, the other item files>; treat them as leads to reassess, not conclusions.
+Request: <the item's goal line>. The finding and its debate are in <item file abs path><, and for a batch, the other item files>; treat them as leads to reassess, not conclusions.
 This run is part of a kaizen pass orchestrated from <this thread's link>. Send that thread these, with t3_thread_send:
 - when you send your ship message here: its recap, the exact action you'll take on approval, and links to the PR or diff and the captures; the user may approve in either thread, and approval relayed from there is theirs;
 - when the run ends, one of: "<slug> shipped: <link>", "<slug> dropped: <reason>", "<slug> blocked: <what's left>";
@@ -126,6 +129,7 @@ Thread: <the launched run's link, once there is one>
 
 ## Finding
 <each write-up, with its Where, Today, Who pays, Direction, Gain, Cost and risk, How to measure, Confidence and any Before and after, and the report it came from>
+Reach: <the merge's line: who reaches it, what has to be true first, reports by number, and corrections, each labelled>
 
 ## Probe
 
