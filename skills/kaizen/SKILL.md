@@ -16,7 +16,6 @@ The user can change any of these by saying so, in their own words, when they sta
 | Depth | One reviewer per lens family per slice, plus one per whole-repo lens | "Quick": one reviewer per slice with every lens, and no whole-repo reviewers. "Deep": one reviewer per lens per slice |
 | Direction | The direction reviewer runs, and its suggestions have no cap | "No direction"; "direction only", where it is the only reviewer |
 | Stages | Probes and debates | "Skip probes"; "no debates", and you give the verdicts yourself |
-| Report | An HTML page, plus a short list in chat | "Chat only" |
 | Concurrency | 10 agents running at a time; at step 7, 5 launched runs at a time | "Run N at a time"; "N runs at a time" |
 | Models | Reviewers and the runs launched at step 7: the model and effort this thread runs on. Probes: Sol at high. Debates: the runner and the other model from [model-defaults](../model-defaults/SKILL.md). Close calls: the second look from the same file | Any role, with model and effort |
 
@@ -29,7 +28,7 @@ The record for a repo is `~/.agents/kaizen/<owner>-<repo>/`, which syncs private
 - `items/<slug>.md`: one file per finding, kept across passes, in the format of [briefs.md](briefs.md) "Item file".
 - `STATUS.md`: the board (each launched item, its thread, its stage and what it waits on) and the run log (each pass's date, revision, scope, the settings that differed from the defaults, and the exact model id of every role).
 - `runs/<date>-<revision>/`: this machine's working files for a pass, kept out of sync: `reports/` for the reviewers' reports, `baselines/`, `debates/` for the debates' records, and `scratch/`.
-- `report.html` and `index.md` (one line per item: slug, verdict, status, theme, goal): built by `python scripts/report.py <record folder>` from this skill's folder; never edited by hand.
+- `index.md` (one line per item: slug, verdict, status, theme, goal): built by `python scripts/index.py <record folder>` from this skill's folder; never edited by hand.
 
 ## 1. What's known
 
@@ -71,15 +70,14 @@ Done when every item has its verdict.
 
 ## 6. Report
 
-Build the report, and show it to the user with `html_preview` and `html_render`. Then send in chat:
+Build the index. Then send in chat only this:
 
-- how many items there are per verdict;
-- each item to do or batch, one line each;
-- the close calls;
-- what wasn't covered;
-- how to answer: "go", "go except <items>", "go on <items>", or "<item>: grill me", which launches that one without auto approve, so its grill and explainer come to the user.
+- one line: how many items are worth doing and how many were dropped;
+- the items to do, a batch counting as one, numbered and ranked by gain, one line each in plain words: what it fixes and why that matters. List the top five or so, and fold the rest into one line naming their kinds ("+8 smaller: dead code, types"). Record the numbers in `STATUS.md`; they name the items for the rest of the pass;
+- one line naming any slice or lens a reviewer failed to cover, when there is one;
+- how to answer: "go", "go 1-4", "skip 2", or "2: grill me", which launches that one without auto approve, so its grill and explainer come to the user.
 
-Done when the report is shown. Then stop until the user says go.
+Done when the message is sent. Then stop until the user says go.
 
 ## 7. Go
 
@@ -89,10 +87,10 @@ From "go" on, this thread is the pass's orchestrator. Read no code yourself from
 - **No verify skill.** When the repo has none, first launch one run of the `make-verifiable` skill, set up for the flows the launched items touch, and launch the rest once it has landed.
 - **A repo the user doesn't own.** Follow upstream's rules from step 1. An item lands as a PR from the user's fork, unless upstream asks for an issue first or the item needs the maintainer's product call. In that case, draft the issue yourself and add it to the ship list below. Once the user approves, file it, and the item waits on the maintainer's reply. A security item goes the way upstream's `SECURITY.md` asks, never as a public issue or PR unless that file allows it.
 - **Ship.** Runs send a short form of their ship messages here. When the user approves here ("ship all", "ship <items>"), pass their exact words to each run they cover with `t3_thread_send`. They may also approve in a run's own thread.
-- **Messages from runs.** "<slug> shipped", "dropped" or "blocked": update the item and `STATUS.md`, rebuild the report, and launch whatever waited on it. "<slug> lead": a new item; probe it and judge it as above, in a fresh tree of the default branch, and launch it on do.
+- **Messages from runs.** "<slug> shipped", "dropped" or "blocked": update the item and `STATUS.md`, rebuild the index, and launch whatever waited on it. "<slug> lead": a new item; probe it and judge it as above, in a fresh tree of the default branch, and launch it on do.
 - **Waiting items.** What an item waits on is an event, such as a merge or a maintainer's reply. Check each with `gh` or the T3 tools whenever a message arrives.
 
-Done when nothing is running and nothing can launch. Then write a closing summary at the top of `STATUS.md` (what shipped, what was dropped, what still waits), rebuild the report, and settle the thread (`t3_thread_organize`).
+Done when nothing is running and nothing can launch. Then write a closing summary at the top of `STATUS.md` (what shipped, what was dropped, what still waits), rebuild the index, and settle the thread (`t3_thread_organize`).
 
 ## Later passes
 

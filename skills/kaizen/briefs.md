@@ -113,7 +113,7 @@ If that thread later sends you a new link to report to, use it from then on.
 
 ## Item file
 
-`items/<slug>.md`. `scripts/report.py` reads the header lines and the section headings below, so keep their names.
+`items/<slug>.md`. `scripts/index.py` reads the header lines and the Debate section's Verdict line, so keep their names.
 
 ```
 # <the goal, as the person who benefits would put it>
