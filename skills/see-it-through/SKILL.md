@@ -11,7 +11,7 @@ The other model is the newest model, in `orchestrator_capabilities`, of the fami
 
 A runner argues the approach in step 3 in your place (the `back-and-forth` skill's runner), against the other model, and a second look (the `second-look` skill) reads what they conclude. Each is the model the user names for it, and otherwise the default for the run's tier. When the runner's model is unavailable, say so and argue the approach yourself with the other model.
 
-**Defaults.** Each role's default for the run's tier is in [model-defaults](../model-defaults/SKILL.md).
+**Defaults.** Each role's default for the run's tier, and when one provider is out, is in [model-defaults](../model-defaults/SKILL.md).
 
 ## 1. Destination and rules
 
