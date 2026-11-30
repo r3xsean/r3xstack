@@ -17,7 +17,7 @@ The user can change any of these by saying so, in their own words, when they sta
 | Direction | The direction reviewer runs, and its suggestions have no cap | "No direction"; "direction only", where it is the only reviewer |
 | Stages | Debates | "Probe everything", which runs step 4; "no debates", and you give the verdicts yourself |
 | Concurrency | 10 agents this thread starts running at a time, not counting the agents they start; at step 7, 5 launched runs at a time | "Run N at a time"; "N runs at a time" |
-| Models | Reviewers and the runs launched at step 7: the model and effort this thread runs on. Merges and probes: Sol at high. Debates: the runner and the other model from [model-defaults](../model-defaults/SKILL.md). Close calls: the second look from the same file | Any role, with model and effort |
+| Models | Reviewers and the runs launched at step 7: the model and effort this thread runs on. Merges and probes: the fact-check, from [model-defaults](../model-defaults/SKILL.md). Debates: the runner and the other model, from the same file. Close calls: the second look, from the same file | Any role, with model and effort |
 
 Start every agent this skill names as a `delegate_task` with its model and effort set, never as a native subagent: native subagents stop at 20. Where a step says to start agents all at once, or step 7 says items launch at once, keep as many going as Concurrency allows and start the next as each one finishes.
 
@@ -75,6 +75,7 @@ Build the index. Then send in chat only this:
 - one line: how many items are worth doing, how many wait and how many were dropped;
 - the items to do, a batch counting as one, numbered and ranked by gain, one line each in plain words: what it fixes and why that matters. List the top five or so, and fold the rest into one line naming their kinds ("+8 smaller: dead code, types"). Record the numbers in `STATUS.md`; they name the items for the rest of the pass;
 - one line naming any slice or lens a reviewer failed to cover, when there is one;
+- one line naming the roles that switched provider and when, when [model-defaults](../model-defaults/SKILL.md) switched any;
 - how to answer: "go", "go 1-4", "skip 2", or "2: grill me", which launches that one without auto approve, so its grill and explainer come to the user.
 
 Done when the message is sent. Then stop until the user says go.
