@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Each model is the newest of its family in `orchestrator_capabilities`, at the effort given. The `see-it-through` skill sets a run's tier; a skill with no tiers uses the light and medium column.
 
-Use the table for both providers unless the user says a provider is out or to use only one, or a call fails because a provider's usage is out. From then on, every role, the one whose call failed included, takes the table of the provider that's left, keeping any model the user named from it; this comes before a skill's own fallback for an unavailable model, a retry on the same model included. The run's report to the user says which roles switched, and when.
+Use the table for both providers unless the user says a provider is out or to use only one, or a call fails because a provider's usage is out. From then on, every role, the one whose call failed included, takes the table of the provider that's left; only a role-specific override from the user replaces a cell, never a provider-only label or a mention of the host thread's model. This comes before a skill's own fallback for an unavailable model, a retry on the same model included. The run's report to the user says which roles switched, and when.
 
 **Both providers**
 

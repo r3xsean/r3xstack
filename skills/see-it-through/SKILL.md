@@ -7,11 +7,11 @@ Take a code change from the user's request to where it should end up, with anoth
 
 **Auto approve.** When the request says to auto approve, the ship message is the user's only approval. Answer the grill yourself with each recommended answer, and settle the same way anything else this skill would ask before the ship message. Approve each explainer yourself, revised ones included, by building its recommended approach, and still send it, marked auto-approved. The ship message then also lists each answer and choice you made in the user's place.
 
-The other model is the newest model, in `orchestrator_capabilities`, of the family the user names, at the effort they name, in every tier; when they name neither, it is the default for the run's tier. It argues every back-and-forth below and, when the user names it, reviews every code loop; otherwise the reviewer runs on its own default, like the breaker and the write-up's fact-check. If they name only one of the two, ask for the other and do nothing else until they answer.
+Read [model-defaults](../model-defaults/SKILL.md) before choosing any role's model. Every delegated role — runner, debate partner, second look, fresh builder, reviewer, breaker and fact-check — starts via `delegate_task` with that table's explicit model and effort, never via a native subagent tool, even when same-provider. A provider-only label (`GPT only`, `Claude only`) or mention of the host thread's model does not override role cells; only a role-specific override replaces a cell.
 
-A runner argues the approach in step 3 in your place (the `back-and-forth` skill's runner), against the other model, and a second look (the `second-look` skill) reads what they conclude. Each is the model the user names for it, and otherwise the default for the run's tier. When the runner's model is unavailable, say so and argue the approach yourself with the other model.
+The other model is the newest model, in `orchestrator_capabilities`, of the family the user names for it, at the effort they name, in every tier; when they name neither, it is the default for the run's tier in `model-defaults`. It argues every back-and-forth below and, when the user names it, reviews every code loop; otherwise the reviewer runs on its own default, like the breaker and the write-up's fact-check. If they name only one of the two, ask for the other and do nothing else until they answer.
 
-**Defaults.** Each role's default for the run's tier, and when one provider is out, is in [model-defaults](../model-defaults/SKILL.md).
+A runner argues the approach in step 3 in your place (the `back-and-forth` skill's runner), against the other model, and a second look (the `second-look` skill) reads what they conclude. Each is the model the user names for it, and otherwise the default for the run's tier in `model-defaults`. When the runner's model is unavailable, say so and argue the approach yourself with the other model.
 
 ## 1. Destination and rules
 
@@ -19,14 +19,7 @@ Work out where the change ends: a tested local change, a pushed branch, an open 
 
 The rules of the repo you're changing, and any process file the user points you to, win where they differ from this skill.
 
-**A change already built.** When the user says the change is already made, what's built is the approach, and the ship message is the first approval: send no explainer and run no back-and-forth. In place of steps 2 and 3:
-
-- Pin the base: for an unmerged branch, its merge-base with the branch it merges into, taken after its last merge of that branch; once merged, the commit before the change. Ask when it isn't clear. When the change is already merged, the destination is where this run's follow-up commits go; ask when that isn't clear.
-- Write the request from the user's words and what the change says of itself (commit messages, PR text), marking what you inferred.
-- Find the checks that fail on a worktree of the base and pass on the change, starting with the tests the change already has (run them on the base with only the change's test and harness hunks applied), and write one only for a promised behaviour none of them proves; for a change with no failure to show, such as a speed-up or a refactor, a check of what it promises. Set the tier as step 2 does. Keep as the acceptance baseline, as step 4 keeps it, the fewest of those checks that prove each behaviour the change promises, noting which were written after the change; a check that [tests.md](../make-verifiable/tests.md) keeps as evidence stays out of it. The change's other tests stay open to simplify.md.
-- Write the approach as built in a file: what changed, design.md's grounding and its structural question answered of what's built, and step 3's failure check.
-
-Then continue at step 4 from showing the reproduction passing, give the code loop that base and that file as its Approach, and answer its findings yourself. The ship message says no explainer was approved, and carries any structural alternative and any finding that changes what the user gets.
+**A change already built.** When the user says the change is already made, read [already-built.md](already-built.md) and follow it in place of steps 2 and 3, then continue at step 4.
 
 ## 2. Reproduce
 
@@ -44,6 +37,8 @@ Then set the tier, judging by the callers and state writers you find, not by fil
 
 In a project with no users or stored data yet, a run is medium at most when everything it can affect is inside the project and can be thrown away; otherwise the rules above apply. An upstream PR is not by itself an outside contract. A tier only rises: when it rises before the explainer is approved, the approach is argued with the new tier's models, again if it already was; after, every later step uses them, and the ship message says the tier changed.
 
+Done when the bug is reproduced (or feature behaviour stated), the verify coverage gap is noted, and the tier with its reason is set.
+
 ## 3. Design and the explainer
 
 Read [design.md](design.md) and do what it asks before choosing an approach. After its "Ground the change" and before its Proportion, run the `grill-me` skill on the request with what you've reproduced and found; its answers are part of the request from here on, and its assumptions go with them, marked as yours. In a medium or heavy run, have the approach argued in a back-and-forth (the `back-and-forth` skill), with design.md's proportion estimates in its Context as premises to check and a smaller version and no change among the options; in a light run, do so only when design.md's triggers fire or the strong approaches differ materially, and otherwise write the approach yourself. Give the runner, in the Context, your grounding with its references, what you reproduced and what you only read, and a path for its record in the session's scratchpad or temp folder; in the Question, which you write from the request, ask also for where the change lands, callers and sibling cases included, the acceptance cases, each experiment worth rerunning as its path and command, and what it leaves to you. When a design question is a fact you could observe by running something, settle it with a throwaway experiment in an isolated checkout or scratch data, not by asking the user; the experiment ships nothing.
@@ -52,31 +47,17 @@ Read [design.md](design.md) and do what it asks before choosing an approach. Aft
 
 Then write the failure check: go through the Conditions in the `code-loop` skill's brief header, plus who relied on the behaviour you're changing, and for each that applies, name the test you'll write to cover it (not one you expect the breaker to write, since a light run may start none) or the limitation you accept.
 
-Send the user the **explainer**, in plain language, under these headings, in order. Say each thing once.
+Read [explainer.md](explainer.md) and send the full explainer in the thread (all headings, or the choice layout if the second look holds a point; marked auto-approved under auto approve).
 
-- **The problem:** what a user sees today, who hits it and how often (observed or estimated; no reports means unknown, not rare), why it matters, and your reproduction, with its capture when it has one; for a feature, what's missing today. When the user asked for the change, open with their words.
-- **Why it happens:** the cause, in plain terms; for a feature, what stands in the way today. Leave this heading out for a feature when nothing does.
-- **What changes:** what the user will see or be able to check when it's done, what's out of scope, the decisions the grill settled, marking those they left to you, and the assumptions it stated, for this approval to cover. A decision the `grill-me` skill would put to them that opened after the grill is asked here, with a recommendation a plain approval accepts.
-- **The approach:** what changes in the code and where, how you'll prove it, including any `make-verifiable` work and which checks ship with the change or stay as evidence, as the `make-verifiable` skill's [tests.md](../make-verifiable/tests.md) says, what it costs to ship and keep and why that's worth the reach and harm under The problem, and the failure-check entries a reviewer would care about.
-- **Alternatives weighed:** every strong alternative, design.md's structural option among them whenever a credible one exists, and any point the second look raised that wasn't adopted, each with why it lost.
-- **What a reviewer may ask:** each likely question, with its answer.
-
-**A choice.** When the second look holds a point, the user is choosing between two approaches, and the explainer opens by saying so. The problem and Why it happens stay. In place of What changes, The approach and Alternatives weighed:
-
-- **Approach A**, then **Approach B**, one after the other and not as a table: who backs it, what the user will see or be able to check when it's done, what changes in the code and where, how you'll prove it, what it costs to ship and keep, and its main risk. Write each fully enough to build from.
-- **Where they disagree:** the point the split turns on, what each side showed, and what was checked or couldn't be.
-- **Recommendation:** the one you'd build and why, and what would make the other the better pick. Weigh the two afresh when the back-and-forth turned one down on cost or risk and not on a fact it checked.
-- **Alternatives both set aside:** as Alternatives weighed.
-- **What a reviewer may ask:** as above.
-- **How to answer:** what a plain approval builds, and how to pick the other; then the decisions, as What changes gives them.
-
-Then stop: build nothing until the user approves. A plain approval in any wording lets you build; of a choice, it builds the recommended approach, and naming the other builds that one. Anything else goes word for word into the same back-and-forth as a further exchange, past its exchange limit, and comes back as a revised explainer; stop again. In a light run with no back-and-forth, revise the explainer yourself and stop again.
+Then stop: build nothing until the user approves (or, under auto approve, until the runner's multi-turn back-and-forth, the second look, and the full explainer are all complete). A plain approval in any wording lets you build; of a choice, it builds the recommended approach, and naming the other builds that one. Anything else goes word for word into the same back-and-forth as a further exchange, past its exchange limit, and comes back as a revised explainer; stop again. In a light run with no back-and-forth, revise the explainer yourself and stop again.
 
 The approval covers the explainer as written. When a test, a demo or a review changes what the user gets, its visible behaviour, compatibility, scope, the action you'll take to ship it, or a tradeoff the explainer accepted, quote the sentence it falsifies, work it out with the other model, send a revised explainer that says what changed, and stop again. A builder that finds one stops and returns the sentence, its candidate and the evidence, which go into the back-and-forth, when there is one, as a further exchange. Smaller discoveries, such as using a different internal helper, go in the ship message's "what changed since".
 
+Done when: on a medium or heavy run, the runner's `back-and-forth` record and the `second-look` report are settled; the failure check is written; the full explainer is sent in the thread; and the approach is approved (or auto-approved).
+
 ## 4. Build and prove
 
-In a light run, you build. In a medium or heavy run, start a fresh builder on your model and effort, or one per part that can be built and proved on its own, each in its own worktree, with the explainer, the pinned base, the acceptance cases, the failure check, the runner's record and step 3's experiments, the decisions made only in chat, the interfaces agreed with sibling runs, and the environment's rules, such as locks. Each commits its acceptance baseline on its own before any product edit and reports that revision; the same builder then does the rest of its part's building, proving, simplifying and capturing, and every later change to it, review fixes and the user's feedback included. You grade what each returns, and no two agents edit the same checkout at once.
+In a light run, you build. In a medium or heavy run, start a fresh builder via `delegate_task` on your model and effort — one per independent part in its own worktree, or a single fresh builder with `isolation: "shared"` when the repo has no worktree-isolated code — with the explainer, the pinned base, the acceptance cases, the failure check, the runner's record and step 3's experiments, the decisions made only in chat, the interfaces agreed with sibling runs, and the environment's rules, such as locks. Each commits its acceptance baseline on its own before any product edit and reports that revision; the same builder then does the rest of its part's building, proving, simplifying and capturing, and every later change to it, review fixes and the user's feedback included. You grade what each returns, and no two agents edit the same checkout at once.
 
 Before changing behaviour, keep the reproduction and every acceptance check that can run before the change exists: commit the ones the explainer ships, and save the rest, or all of them when nothing will be committed, as a patch outside the repo, with a copy of any helper or fixture outside the repo that decides their verdicts. Together they are the acceptance baseline. All of it runs again on the final candidate, with the full set of the verify skill's checks, and you take each verdict from the evidence that run wrote, checking that the revision and build it records are the candidate's. At the code loop, check that the reported revision is an ancestor of the candidate that changes nothing beyond the baseline's files, diff those files from it, and the outside ones from their saved copies, to the candidate yourself, and put that diff in the code loop's Acceptance and in the ship message, saying whether it changes the promised behaviour.
 
@@ -84,15 +65,21 @@ Build the approved approach, in the order design.md sets. When the change alters
 
 On the final candidate, when a user can see or do what changed, capture it through the verify flow, extending the flow with `make-verifiable` when it can't, and for a bug capture the same scenario on the base through the same flow, so the before and after match. Choose, make and review the capture as [capture.md](capture.md) says, and check it shows what you'll say it shows. A capture shows the change and the checks prove it, so a capture of the base or of a failed run never stands as a pass. A change with nothing to see gets no capture.
 
+Done when the acceptance baseline and verify suite pass on the final candidate, the diff is simplified, the code loop has finished cleanly (with every started reviewer and breaker returning a verdict), and any required capture is reviewed.
+
 ## 5. Write-up
 
-Draft the PR, issue or release text from the project's templates, with the captures where the template has room for them, or under a heading of their own. On GitHub, attach them when you publish with `gh pr create --attach` (or `gh pr edit`) unless the repo has its own tool; when it exits non-zero, look for the PR before retrying, since it may already exist. Before any public text that states a fact goes out (a description, a reply, a status update), a fresh agent on the fact-check's default checks it against the evidence, the captures (a recording as its frames and pacing report) and the diff: every claim true and backed, every ticked box true. Cut a claim the evidence doesn't back; don't hedge it.
+Draft the PR, issue or release text from the project's templates, with the captures where the template has room for them, or under a heading of their own. On GitHub, attach them when you publish with `gh pr create --attach` (or `gh pr edit`) unless the repo has its own tool; when it exits non-zero, look for the PR before retrying, since it may already exist. Before any public text that states a fact goes out (a description, a reply, a status update), a fresh `delegate_task` on the fact-check's default checks it against the evidence, the captures (a recording as its frames and pacing report) and the diff: every claim true and backed, every ticked box true. Cut a claim the evidence doesn't back; don't hedge it.
 
 Before every push, rerun the check behind each ticked box and each claim, and redo each capture, that the change since could affect.
 
+Done when any public text is drafted and fact-checked against the final candidate's evidence and diff.
+
 ## 6. Ship message
 
-Send the user: a two- or three-sentence recap of the explainer, what changed since, the evidence, the captures, the write-up, the diff, and the exact action you'll take on approval. When the code loop finished with unresolved disputes, give them, with the diff and what each side showed, to a fresh agent on the second look's model, asking which of them matter to what the user gets and what it would do next. Then lead the message with them: each claim, what each side showed, the second look's read, and what approving ships with it. Its read is advice, and the loop stays not approved. Before sending the message, redo design.md's overlap check. Stop until they approve it. A change they ask for instead is made and proved as step 4 says, with a code loop when it changes behaviour, and comes back as a new ship message.
+Send the user: a two- or three-sentence recap of the explainer, what changed since, the evidence, the captures, the write-up, the diff, and the exact action you'll take on approval (plus every auto-approved choice made in the user's place under auto approve). When the code loop finished with unresolved disputes, give them, with the diff and what each side showed, to a fresh `delegate_task` on the second look's model, asking which of them matter to what the user gets and what it would do next. Then lead the message with them: each claim, what each side showed, the second look's read, and what approving ships with it. Its read is advice, and the loop stays not approved. Before sending the message, redo design.md's overlap check. Stop until they approve it. A change they ask for instead is made and proved as step 4 says, with a code loop when it changes behaviour, and comes back as a new ship message.
+
+Done when the user approves the ship message.
 
 ## 7. Through to the destination
 

@@ -9,7 +9,7 @@ The second look's model is the newest model, in `orchestrator_capabilities`, of 
 
 ## 1. Ask
 
-Start a fresh agent on that model with the request in the user's words, the work, and whatever evidence there is with how to run it, under this brief:
+Start a fresh `delegate_task` on that model and effort with the request in the user's words, the work, and whatever evidence there is with how to run it, under this brief:
 
 ```
 <In a sentence, how the work came about: what was asked, and whether one model wrote it or models argued it out.> The request, the work and the evidence are below. You're a fresh pair of eyes and nothing in the work binds you: look wherever you like, run whatever is there to run, and tell us how you'd make this better. That can be a change to it, a different way to do it, or a different reading of the request. If it's already what you'd do, say so. Say what each point rests on. Change no file but scratch files of your own.

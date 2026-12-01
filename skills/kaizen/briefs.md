@@ -108,7 +108,7 @@ Finish with every item's Debate section.
 
 ## Launch
 
-The first line is the request the run starts from. Leave out "auto approve" for a direction item, so its product decisions come to the user, and for an item the user said "grill me" on.
+The first line is the request the run starts from. Leave out "auto approve" for a direction item, so its product decisions come to the user, and for an item the user said "grill me" on. When launching provider-only, write `GPT only` or `Claude only` with no model family suffix, so the run takes every role from `model-defaults`.
 
 ```
 see it through, auto approve. Destination: <an open PR | merged into <default branch> | a PR from <fork> to <upstream>>. Base: <default branch> at its current head.
