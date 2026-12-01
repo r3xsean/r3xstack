@@ -17,7 +17,7 @@ The user can change any of these by saying so, in their own words, when they sta
 | Direction | The direction reviewer runs, and its suggestions have no cap | "No direction"; "direction only", where it is the only reviewer |
 | Stages | Debates | "Probe everything", which runs step 4; "no debates", and you give the verdicts yourself |
 | Concurrency | 10 agents this thread starts running at a time, not counting the agents they start; at step 7, 5 launched runs at a time | "Run N at a time"; "N runs at a time" |
-| Models | Reviewers and the runs launched at step 7: the model and effort this thread runs on. Merges and probes: the fact-check, from [model-defaults](../model-defaults/SKILL.md). Debates: the runner and the other model, from the same file. Close calls: the second look, from the same file | Any role, with model and effort |
+| Models | Reviewers, merges and probes: the fact-check / `kaizen` row from [model-defaults](../model-defaults/SKILL.md). Runs launched at step 7: the lead (launched threads) default from the same file (`Opus at medium`, or `Sol at medium` under GPT only). Debates: the runner and the other model, from the same file | Any role, with model and effort |
 
 Start every agent this skill names as a `delegate_task` with its model and effort set, never as a native subagent: native subagents stop at 20. Where a step says to start agents all at once, or step 7 says items launch at once, keep as many going as Concurrency allows and start the next as each one finishes.
 
@@ -62,9 +62,9 @@ Done when every open item has its probe in its file, or is marked unprobed with 
 
 Give each theme with open items a worth-it debate, all at once: a `delegate_task` on the runner with [briefs.md](briefs.md) "Debate" filled in. Every open item comes back as do, batch, drop or wait; an item the merge dropped stays dropped without a debate.
 
-An item is a **close call** when the runner and the other model end on different verdicts for it, when an unchecked premise would flip its verdict, or when the runner calls it near even. Get a second look at the record of each debate with a close call, naming those items (the `second-look` skill), and settle it as that skill says: its points go to the runner's thread, and the runner rewrites its record and those items' Debate sections. Put the second look's report under each of those items' Debate section.
+An item is a **close call** when the runner and the other model end on different verdicts for it, when an unchecked premise would flip its verdict, or when the runner calls it near even. Record the close call and both sides' reasoning in the item's Debate section; do not start a second look on close calls unless the user asks for one.
 
-Every verdict stands without asking the user, close calls included. This replaces the second look's wait for the user on a point it holds: that point goes in the report with each side's case, and the runner's verdict stands.
+Every verdict stands without asking the user, close calls included.
 
 Done when every item has its verdict.
 

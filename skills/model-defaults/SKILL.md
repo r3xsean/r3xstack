@@ -12,26 +12,32 @@ Use the table for both providers unless the user says a provider is out or to us
 
 | Role | Light and medium | Heavy |
 |---|---|---|
+| Lead (launched threads) and builder (`see-it-through` step 4) | Opus at medium | Opus at high |
 | The other model: debate partner | Sol at high | Astra at high |
-| The runner: argues the approach | Opus at xhigh | Fable at high |
-| The reviewer, the breaker and the fact-check | Sol at high | Sol at high |
-| The second look | Fable at high | Fable at high |
+| The runner: argues the approach | Opus at high | Fable at high |
+| The reviewer and the breaker | Sol at high | Sol at high |
+| Fact-check, `kaizen` reviewers, merges and probes | Sol at medium | Sol at medium |
+| The second look (`incorporate`: Fable at medium) | None | Fable at high |
 
 **Claude only**
 
 | Role | Light and medium | Heavy |
 |---|---|---|
+| Lead (launched threads) and builder (`see-it-through` step 4) | Opus at medium | Opus at high |
 | The other model: debate partner | Fable at medium | Fable at high |
-| The runner: argues the approach | Opus at xhigh | Opus at xhigh |
+| The runner: argues the approach | Opus at high | Opus at high |
 | The reviewer | Fable at medium | Fable at medium |
-| The breaker and the fact-check | Opus at high | Opus at high |
-| The second look | Fable at high | Fable at high |
+| The breaker | Opus at high | Opus at high |
+| Fact-check, `kaizen` reviewers, merges and probes | Opus at medium | Opus at medium |
+| The second look (`incorporate`: Fable at medium) | None | Fable at high |
 
 **GPT only**
 
 | Role | Light and medium | Heavy |
 |---|---|---|
-| The other model: debate partner | Astra at high | Astra at high |
+| Lead (launched threads) and builder (`see-it-through` step 4) | Sol at medium | Sol at high |
+| The other model: debate partner | Sol at high | Astra at high |
 | The runner: argues the approach | Sol at high | Sol at high |
-| The reviewer, the breaker and the fact-check | Sol at high | Sol at high |
-| The second look | Astra at high | Astra at high |
+| The reviewer and the breaker | Sol at high | Sol at high |
+| Fact-check, `kaizen` reviewers, merges and probes | Sol at medium | Sol at medium |
+| The second look (`incorporate`: Astra at high) | None | Astra at high |

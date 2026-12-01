@@ -92,7 +92,6 @@ Run the back-and-forth skill as its runner, with <other model family and effort>
 Give it the item files as context. Weigh who hits it, how often and the harm, from its Reach line and any probe, honestly labelled (estimated is not measured), against the whole cost: code, tests, review, upkeep and risk, and, in a repo the user doesn't own, the maintainer's time and upstream's rules. You may read the code in <tree>, a checkout of <revision>; change nothing there.
 When an item's verdict turns on a number labelled estimated that a small script could measure, measure it before you settle, and label it measured. To run the repo's own commands, make your own scratch checkout (git -C <tree> worktree add --detach <temp path> <revision>) and remove it when done; keep your scripts in <run>/scratch/<item slug>.
 Save your record to <run>/debates/<theme slug>.md. The only other files you may change are these items' files: write under "## Debate" in each, replacing any earlier Debate section and noting its verdict in the item's Record, set its Verdict line to match, and set its Status to judged. Where back-and-forth says a runner changes no file but its record and replies with the record alone, this brief wins.
-When a second look's points come to this thread later, argue them as back-and-forth says, then rewrite your record and the Debate sections of the items they touch.
 Judged at: <revision>
 Verdict: do | batch with <slugs> | drop | wait on <event>
 Why: <3 lines at most>

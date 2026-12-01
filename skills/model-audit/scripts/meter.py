@@ -29,9 +29,12 @@ PRICES = {
     "claude-opus-5-5": (4, 20, 0.20, 5, 8),
     "claude-sonnet-5-5": (2, 10, 0.10, 2.5, 4),
     "claude-haiku-5-5": (0.1, 0.5, 0.01, 0.125, 0.2),
+    "gpt-6.2-sol": (2, 10, 0.10, 0, 0),
+    "gpt-6.2-astra": (8, 40, 0.40, 0, 0),
     "gpt-6.1-sol": (2, 10, 0.10, 0, 0),
     "gpt-6-astra": (10, 50, 1, 0, 0),
     "gpt-6.1-terra": (1, 5, 0.05, 0, 0),
+    "gpt-6-luna": (0.1, 0.5, 0.01, 0, 0),
 }
 MAX_GAP_MIN = 15      # a step counts only if the meter was seen this recently before it
 MIN_SHARE = 0.98      # ...and one model made at least this share of the priced cost in it
