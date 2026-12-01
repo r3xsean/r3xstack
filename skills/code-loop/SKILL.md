@@ -15,7 +15,7 @@ Start every round as a fresh `delegate_task`. Pushback and later rounds go in th
 
 When the diff changes only comments, docs or formatting, run no loop and say so in the final message. In round 1, start the reviewer and the breaker in parallel, the breaker with `isolation: "worktree"`. Skip the breaker when the diff changes no code that runs. When worktrees don't isolate the runtime (such as a shared editor or live place), still start a breaker scoped to what can be tested in isolation (pure modules, exported scripts, harnesses) and mark live-only conditions `COULDN'T TEST`. In a light run (the tier `see-it-through` passes), start no breaker in round 1; once the reviewer replies, start one scoped to the conditions on its Not verified line that a test could settle, if any.
 
-Paste the header and the reviewer or breaker brief below verbatim, filling only the `<...>` fields (and §3's changes in later rounds); never summarize, compress, or drop the `Conditions`-before-diff, `[structure]`, or `[standards]` lines. Both briefs open with this header:
+Paste the header and the reviewer or breaker brief below verbatim, filling only the `<...>` fields (substituting the diff or scratch-copy command only when the changed code isn't in git, and applying §3's changes in later rounds); never summarize, compress, or drop the `Conditions`-before-diff, `[structure]`, or `[standards]` lines. Both briefs open with this header:
 
 ```
 Repo: <abs path>  Base: <sha>  Out of scope: <scope>

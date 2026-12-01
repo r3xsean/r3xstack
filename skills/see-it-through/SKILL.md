@@ -65,7 +65,7 @@ Build the approved approach, in the order design.md sets. When the change alters
 
 On the final candidate, when a user can see or do what changed, capture it through the verify flow, extending the flow with `make-verifiable` when it can't, and for a bug capture the same scenario on the base through the same flow, so the before and after match. Choose, make and review the capture as [capture.md](capture.md) says, and check it shows what you'll say it shows. A capture shows the change and the checks prove it, so a capture of the base or of a failed run never stands as a pass. A change with nothing to see gets no capture.
 
-Done when the acceptance baseline and verify suite pass on the final candidate, the diff is simplified, the code loop has finished cleanly (with every started reviewer and breaker returning a verdict), and any required capture is reviewed.
+Done when the acceptance baseline and verify suite pass on the final candidate, the diff is simplified, the code loop has finished cleanly (every started reviewer and breaker settled — a verdict, or reported unverified after one retry), and any required capture is reviewed.
 
 ## 5. Write-up
 

@@ -25,7 +25,7 @@ What it raises goes back, word for word, to whoever produced the work:
 - **A back-and-forth produced it:** into the same back-and-forth, for up to 3 more exchanges and a new record.
 - **Otherwise:** you answer each point yourself, adopting it or saying why not, after checking any premise that would change your answer.
 
-Unless every point was adopted as it was given, send the new record, or your answers, to the same agent once more, to concede or to hold with what would change its mind; it raises nothing new.
+Unless every point was adopted as it was given, send the new record, or your answers, to the same agent once more with `t3_thread_send` (continuing its thread, not a new `delegate_task`), to concede or to hold with what would change its mind; it raises nothing new.
 
 Done when each point is adopted, conceded or held, or it raised none.
 
