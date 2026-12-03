@@ -1,12 +1,11 @@
 ---
 name: model-defaults
-description: The model and effort each role runs on when the request names none, including when one provider is out.
-disable-model-invocation: true
+description: Use when choosing the model and effort for a workflow role or a delegated task the request names none for, including when a provider is out.
 ---
 
-Each model is the newest of its family in `orchestrator_capabilities`, at the effort given. The `see-it-through` skill sets a run's tier; a skill with no tiers uses the light and medium column.
+Each model is the newest of its family in `orchestrator_capabilities`, at the effort given, unless a cell names an exact id. The `see-it-through` skill sets a run's tier; a skill with no tiers uses the light and medium column.
 
-Use the table for both providers unless the user says a provider is out or to use only one, or a call fails because a provider's usage is out. From then on, every role, the one whose call failed included, takes the table of the provider that's left; only a role-specific override from the user replaces a cell, never a provider-only label or a mention of the host thread's model. This comes before a skill's own fallback for an unavailable model, a retry on the same model included. The run's report to the user says which roles switched, and when.
+Use the table for both providers unless the user says a provider is out or to use only one, or a call fails because a provider's usage is out. From then on, every role, the one whose call failed included, takes the table of the provider that's left; only a role-specific override from the user replaces a cell, never a provider-only label or a mention of the host thread's model. This comes before a skill's own fallback for an unavailable model, a retry on the same model included. The run's report to the user says which roles switched, and when. Gemini running out switches no role: its roles are skipped.
 
 **Both providers**
 
@@ -41,3 +40,10 @@ Use the table for both providers unless the user says a provider is out or to us
 | The reviewer and the breaker | Sol at high | Sol at high |
 | Fact-check, `kaizen` reviewers, merges and probes | Sol at medium | Sol at medium |
 | The second look (`incorporate`: Astra at high) | None | Astra at high |
+
+**Gemini roles**, on top of whichever table above is in use
+
+| Role | Model |
+|---|---|
+| The rewriter (`plain-words`) | `gemini-4-neon` at medium |
+| The worker in a Neon-led thread: investigation across files, implementing, verifying | Sol at medium (Opus at medium when GPT is out) |
