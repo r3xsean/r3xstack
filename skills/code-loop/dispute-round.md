@@ -1,6 +1,6 @@
 # Dispute round
 
-Run once, after round 3, when a blocker or should is still disputed. Start a fresh `delegate_task` with the reviewer's model and effort and `isolation: "worktree"`, carrying the header from SKILL.md §1, the breaker brief's "Work only in your own checkout" paragraph word for word, and:
+Run after a round whenever a blocker or should is disputed. Start a fresh `delegate_task` with the reviewer's model and effort and `isolation: "worktree"`, carrying the header from SKILL.md §1, the breaker brief's "Work only in your own checkout" paragraph word for word, and:
 
 ```
 Settle these disputed findings by reproducing them, not by argument.

@@ -3,7 +3,7 @@ name: code-loop
 description: Use when the user says "code loop with" a model, or another skill asks for a code loop.
 ---
 
-Review a code change with another model in up to 3 rounds: a reviewer reads the change, and a breaker tries to break it with tests. Keep each fix the smallest that resolves its finding, and push back with evidence when a finding is wrong.
+Review a code change with another model in 1 round (plus at most 1 follow-up round when a fix reworks the approach): a reviewer reads the change, and a breaker tries to break it with tests. Keep each fix the smallest that resolves its finding, and push back with evidence when a finding is wrong.
 
 ## 1. Brief the reviewer and the breaker
 
@@ -75,12 +75,21 @@ Commit each test in the breaker's patch that the `make-verifiable` skill's [test
 
 Never agree just to end the loop. Re-run the checks the fixes touch and `git diff --shortstat <base>`; remove what the review added outside tests that no accepted finding needs, keeping the smallest correct fix even when it grows the code.
 
-## 3. Next round
+## 3. Disputes and follow-up round
 
-Start one only when a blocker or should is open, or behaviour code changed. Send the header with its Conditions line replaced by the round 1 reviewer's conditions, the reviewer brief without its conditions-and-sketch line, every earlier id marked fixed, disputed (with the evidence), or declined (with the reason), and the hunks changed since the last round. Tell the reviewer to review only the open ids and those hunks, write new conditions for the behaviour those hunks change and their callers, mark each earlier id resolved or still open, and number new findings after the last id. When a fix changed behaviour, ordering or ownership, such as moving a write past an await, also start a breaker with the same header, told to write and test conditions only for those hunks and their callers.
+Settle any disputed blocker or should right away with [dispute-round.md](dispute-round.md), never with another review round.
+
+Start at most one follow-up round (round 2), and only when a round 1 fix (including one from a dispute round) did at least one of these:
+- edited product code in a file outside the original diff (test files do not count);
+- changed state ownership or async/concurrent ordering (such as moving a read or write across an await, or changing a lock, queue, or lifecycle transition);
+- replaced the approach or public contract (swapped the algorithm, data flow, or API shape instead of patching inside it).
+
+Do not start round 2 for guards, null or bounds checks, error handling, logic fixes inside functions already in the diff, applying the reviewer's `Fix:` (even with small adjustments), or test, type, comment, or nit edits.
+
+When round 2 runs, send the header with its Conditions line replaced by the round 1 reviewer's conditions, the reviewer brief without its conditions-and-sketch line, every earlier id marked fixed, refuted, or declined (with the reason), and only the hunks changed since round 1. Tell the reviewer to review only those hunks, write new conditions for the behaviour they change and their callers, and number new findings after the last id. When the trigger was state ownership, async/concurrent ordering, or a replaced approach, also start a breaker with the same header, told to write and test conditions only for those hunks and their callers. Answer round 2's findings as §2 says, settle any disputed blocker or should with [dispute-round.md](dispute-round.md), and stop: never start round 3.
 
 ## 4. Finish
 
-Done when no blocker or should is open, every started reviewer and breaker has finished with a verdict (an error or timeout restarted once, never treated as passing; a second failure reported as unverified), and the last change outside tests, comments and formatting has been through a round; APPROVE ends the loop early on the code it reviewed. Send a fresh breaker on any COULDN'T TEST whose cause can be fixed; list one that needs E2E for the author. If a blocker or should is still disputed after round 3, run the dispute round in [dispute-round.md](dispute-round.md); a finding it leaves INCONCLUSIVE ends the loop finished with unresolved disputes, not approved. Declined nits and pre-existing findings stay declined.
+Done when every accepted finding is fixed and proven by its test, every disputed blocker or should has been through [dispute-round.md](dispute-round.md), every started reviewer and breaker has finished with a verdict (an error or timeout restarted once, never treated as passing; a second failure reported as unverified), and any required round 2 is complete. Send a fresh breaker on any COULDN'T TEST whose cause can be fixed; list one that needs E2E for the author. A finding [dispute-round.md](dispute-round.md) leaves INCONCLUSIVE ends the loop finished with unresolved disputes, not approved. Declined nits and pre-existing findings stay declined.
 
 Final message: rounds run, the models, what the findings changed, each tagged behaviour, test, claim, or polish, diff size before and after, any finding dropped because a test or output showed it wrong, and each declined nit or pre-existing finding with its reason. Add what the breaker tested, what broke, which of those the reviewer also found, and each condition no committed test covers. If a dispute round ran, give each outcome. List each unconfirmed risk in plain words. If `evals/results.jsonl` exists and the reviewer model differs from the last one in it, say so and offer a run of the regression suite ([evals/README.md](evals/README.md)).
