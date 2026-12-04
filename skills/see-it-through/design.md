@@ -32,7 +32,7 @@ When the design sets a boundary later changes must respect, enforce it with type
 
 ## Order
 
-When the structural change can keep the current contract and makes the behaviour change easier to review, it goes first: a check through the repo's verify skill pins the current behaviour, the reshape keeps it passing, then the behaviour change lands on top. When the two can't be separated, say so in the explainer and prove both the new behaviour and the contracts kept.
+When the structural change can keep the current contract and makes the behaviour change clearer, it goes first, as earlier commits of the same change: a check through the repo's verify skill pins the current behaviour, the reshape keeps it passing, then the behaviour change lands on top. When the two can't be separated, say so in the explainer and prove both the new behaviour and the contracts kept.
 
 Remove only complexity the change touches. Migrate internal callers and delete the old API in the same change; a public API or an independently deployed consumer gets a migration plan in the explainer instead.
 
