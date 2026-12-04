@@ -77,7 +77,7 @@ Never agree just to end the loop. Re-run the checks the fixes touch and `git dif
 
 ## 3. Disputes and follow-up round
 
-Settle any disputed blocker or should right away with [dispute-round.md](dispute-round.md), never with another review round.
+Settle any disputed blocker or should right away with [dispute-round.md](dispute-round.md), never with another review round. Finish the dispute round and apply any REPRODUCED fixes before deciding whether to start round 2 — never run them in parallel.
 
 Start at most one follow-up round (round 2), and only when a round 1 fix (including one from a dispute round) did at least one of these:
 - edited product code in a file outside the original diff (test files do not count);
