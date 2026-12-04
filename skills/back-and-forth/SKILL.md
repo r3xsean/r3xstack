@@ -16,7 +16,7 @@ Write your own answer in your message first, so it is fixed before you read thei
 ```
 You're in a back-and-forth with another model to reach the best answer to the question below. You won't see its answer before you give yours.
 Question: <the user's question, verbatim>
-Context: <facts, absolute file paths, and constraints the user gave>
+Context: <facts, constraints, and absolute file paths — pass paths to existing files such as `run-context.md` or `grounding.md` instead of pasting or re-summarizing them inline>
 Give your own answer, its reasoning, and how confident you are. Mark each premise your answer rests on as checked (say how) or unchecked. Later messages bring the other model's answer and critique. End every reply with your current position in one line and, if it changed, the argument or evidence that changed it.
 ```
 
