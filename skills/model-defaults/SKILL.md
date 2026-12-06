@@ -49,4 +49,3 @@ Use the table for both providers unless the user says a provider is out or to us
 | Role | Model |
 |---|---|
 | The rewriter (`plain-words`) | `gemini-4-neon` on provider `antigravity`, `thought_level` medium |
-| The worker in a Neon-led thread: investigation across files, implementing, verifying | Sol at medium (Opus at medium when GPT is out) |
