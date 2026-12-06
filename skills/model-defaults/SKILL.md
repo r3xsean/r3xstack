@@ -11,37 +11,37 @@ Use the table for both providers unless the user says a provider is out or to us
 
 | Role | Light and medium | Heavy |
 |---|---|---|
-| Lead (launched threads) and builder (`see-it-through` step 4) | Opus at medium | Opus at high |
-| Post-build (`see-it-through` step 4: simplify, capturing, code-loop fixes) | Sol at medium | Sol at high |
+| Lead (launched threads) and product builder (shipping code) | Opus at medium | Opus at high |
+| Non-shipping work (research, audits, repro, experiments, tooling/harnesses, post-build) | Sol at medium | Sol at high |
 | The other model: debate partner | Sol at high | Astra at high |
-| The runner: argues the approach | Opus at high | Fable at high |
+| The runner: argues the approach | Opus at high | Opus at high |
 | The reviewer and the breaker | Sol at high | Sol at high |
-| Fact-check, `kaizen` reviewers, merges and probes | Sol at medium | Sol at medium |
+| Fact-check, `kaizen` reviewers, and merges | Sol at medium | Sol at medium |
 | The second look (`incorporate`: Fable at medium) | None | Fable at high |
 
 **Claude only**
 
 | Role | Light and medium | Heavy |
 |---|---|---|
-| Lead (launched threads) and builder (`see-it-through` step 4) | Opus at medium | Opus at high |
-| Post-build (`see-it-through` step 4: simplify, capturing, code-loop fixes) | Opus at medium | Opus at high |
+| Lead (launched threads) and product builder (shipping code) | Opus at medium | Opus at high |
+| Non-shipping work (research, audits, repro, experiments, tooling/harnesses, post-build) | Opus at medium | Opus at high |
 | The other model: debate partner | Fable at medium | Fable at high |
 | The runner: argues the approach | Opus at high | Opus at high |
 | The reviewer | Fable at medium | Fable at medium |
 | The breaker | Opus at high | Opus at high |
-| Fact-check, `kaizen` reviewers, merges and probes | Opus at medium | Opus at medium |
+| Fact-check, `kaizen` reviewers, and merges | Opus at medium | Opus at medium |
 | The second look (`incorporate`: Fable at medium) | None | Fable at high |
 
 **GPT only**
 
 | Role | Light and medium | Heavy |
 |---|---|---|
-| Lead (launched threads) and builder (`see-it-through` step 4) | Sol at medium | Sol at high |
-| Post-build (`see-it-through` step 4: simplify, capturing, code-loop fixes) | Sol at medium | Sol at high |
+| Lead (launched threads) and product builder (shipping code) | Sol at medium | Sol at high |
+| Non-shipping work (research, audits, repro, experiments, tooling/harnesses, post-build) | Sol at medium | Sol at high |
 | The other model: debate partner | Sol at high | Astra at high |
 | The runner: argues the approach | Sol at high | Sol at high |
 | The reviewer and the breaker | Sol at high | Sol at high |
-| Fact-check, `kaizen` reviewers, merges and probes | Sol at medium | Sol at medium |
+| Fact-check, `kaizen` reviewers, and merges | Sol at medium | Sol at medium |
 | The second look (`incorporate`: Astra at high) | None | Astra at high |
 
 **Gemini roles**, on top of whichever table above is in use
